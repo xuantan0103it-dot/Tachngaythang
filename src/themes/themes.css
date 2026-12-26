@@ -1,0 +1,82 @@
+/* Mỗi giao diện chỉ đổi bảng màu dùng chung, nên cả bốn tab và hộp thoại đổi theo. */
+.theme-tet {
+  --color-blue-50: #fdeedd; --color-blue-400: #d98a72; --color-blue-600: #b0181d; --color-blue-700: #8f1015;
+  --color-slate-50: #fdf8ec; --color-slate-100: #fbf0d9; --color-slate-200: #f5dfb0; --color-slate-300: #e2c17f; --color-slate-400: #8f7347; --color-slate-500: #775d35; --color-slate-600: #5e4726; --color-slate-900: #2b180d;
+  --sky: linear-gradient(#7d0d14, #b5171c); --wish: #ffe08a; --wish-shadow: #5e0b0d;
+}
+.theme-xuan {
+  --color-blue-50: #fdeef4; --color-blue-400: #dd86a9; --color-blue-600: #b8326a; --color-blue-700: #96234f;
+  --color-slate-50: #f7fbf1; --color-slate-100: #eef6e2; --color-slate-200: #dcecc6; --color-slate-300: #b9d39a; --color-slate-400: #6f8259; --color-slate-500: #566842; --color-slate-600: #435233; --color-slate-900: #1d2715;
+  --sky: linear-gradient(#a9dcf2, #e6f6ec); --wish: #96234f; --wish-shadow: #ffffff;
+}
+.theme-ha {
+  --color-blue-50: #e6f5fd; --color-blue-400: #6db4de; --color-blue-600: #0b6fae; --color-blue-700: #075985;
+  --color-slate-50: #f2fbfd; --color-slate-100: #e2f5f9; --color-slate-200: #c9ebf3; --color-slate-300: #93cfdd; --color-slate-400: #557f8b; --color-slate-500: #40666f; --color-slate-600: #305059; --color-slate-900: #0e2429;
+  --sky: linear-gradient(#1c9fd8, #a5e6f2); --wish: #ffffff; --wish-shadow: #0a5f8c;
+}
+.theme-thu {
+  --color-blue-50: #fdf0e2; --color-blue-400: #dc9a68; --color-blue-600: #b4510f; --color-blue-700: #8f3e08;
+  --color-slate-50: #fdf7ee; --color-slate-100: #f9ebd6; --color-slate-200: #f1d6ae; --color-slate-300: #dbb27b; --color-slate-400: #8d6d43; --color-slate-500: #73562f; --color-slate-600: #5a4222; --color-slate-900: #2b1c0c;
+  --sky: linear-gradient(#e9913d, #fbd08a); --wish: #7a2c08; --wish-shadow: #ffe9bd;
+}
+.theme-dong {
+  --color-blue-50: #e9f1f8; --color-blue-400: #7fa3c4; --color-blue-600: #24507a; --color-blue-700: #1a3c5e;
+  --color-slate-50: #f5f9fc; --color-slate-100: #e8f0f6; --color-slate-200: #cfdeea; --color-slate-300: #a5bfd2; --color-slate-400: #62798c; --color-slate-500: #4d6273; --color-slate-600: #3b4d5c; --color-slate-900: #14202b;
+  --sky: linear-gradient(#16324f, #4f86ad); --wish: #ffffff; --wish-shadow: #12283f;
+}
+.theme-giangsinh {
+  --color-blue-50: #fcebea; --color-blue-400: #dc8287; --color-blue-600: #b3202a; --color-blue-700: #8e151e;
+  --color-slate-50: #f3f9f5; --color-slate-100: #e4f1e8; --color-slate-200: #c8e0d0; --color-slate-300: #97bfa5; --color-slate-400: #5c7d68; --color-slate-500: #47654f; --color-slate-600: #354f3e; --color-slate-900: #12241a;
+  --sky: linear-gradient(#0b3325, #17654a); --wish: #ffe08a; --wish-shadow: #06251a;
+}
+
+/* --u là đơn vị tỉ lệ của cảnh: 1px ở dải cao 108px, nhỏ lại khi cửa sổ nhỏ. */
+.th-banner { --u: 1px; position: relative; flex: none; height: calc(var(--u) * 108); overflow: hidden; background: var(--sky); }
+.th-banner > * { position: absolute; }
+.th-sky, .sc-land { inset: 0; width: 100%; height: 100%; }
+.th-sky { pointer-events: none; }
+.th-overlay { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 60; pointer-events: none; }
+.th-wish { left: 50%; top: 50%; translate: -50% -50%; margin: 0; text-align: center; white-space: nowrap; color: var(--wish); font-family: 'Palatino Linotype', Palatino, Georgia, serif; text-shadow: 0 2px 0 var(--wish-shadow); }
+.th-wish strong { display: block; font-size: calc(var(--u) * 31); line-height: 1.15; }
+.th-wish span { font-size: calc(var(--u) * 19); color: #fff3d0; }
+.th-action { right: 10px; bottom: 8px; display: flex; align-items: center; gap: 6px; border-radius: 6px; padding: 5px 10px; background: var(--color-blue-600); color: #fff; font-weight: 600; }
+.th-action:hover { background: var(--color-blue-700); }
+.theme-tet .th-action { background: #ffd23f; color: #6d0c10; }
+.theme-tet .th-action:hover { background: #ffe07a; }
+
+.sc { bottom: 0; height: 100%; }
+.sc-h60 { height: 60%; } .sc-h74 { height: 74%; } .sc-h80 { height: 80%; } .sc-h94 { height: 94%; }
+.sc-l0 { left: calc(var(--u) * 8); } .sc-l1 { left: calc(var(--u) * 120); } .sc-l2 { left: calc(var(--u) * 215); }
+.sc-r1 { right: calc(var(--u) * 245); } .sc-r0 { right: calc(var(--u) * 165); }
+.sc-branch { left: 0; top: 0; }
+.sc-corner { right: 0; top: 0; bottom: auto; height: 66%; transform: scaleX(-1); }
+.sc-lantern, .sc-star { top: -4px; bottom: auto; height: 88%; transform-origin: 50% 0; animation: th-sway 4s ease-in-out infinite alternate; }
+.sc-lantern-1 { left: calc(var(--u) * 205); } .sc-lantern-2 { right: calc(var(--u) * 200); animation-delay: -2s; }
+.sc-star { right: calc(var(--u) * 165); height: 78%; }
+.sc-lion { left: calc(var(--u) * 250); animation: th-walk 9s ease-in-out infinite alternate; }
+.sc-moon { left: calc(var(--u) * 330); bottom: auto; top: 4%; height: 74%; }
+.sc-sun { left: calc(var(--u) * 175); bottom: auto; top: -6%; height: 78%; }
+.sc-boat { left: calc(var(--u) * 285); bottom: 22%; height: 50%; transform-origin: 50% 90%; animation: th-sway 3s ease-in-out infinite alternate; }
+.sc-bird1 { left: calc(var(--u) * 210); bottom: auto; top: 12%; height: 26%; animation: th-walk 7s ease-in-out infinite alternate; }
+.sc-bird2 { left: calc(var(--u) * 310); bottom: auto; top: 30%; height: 18%; animation: th-walk 6s ease-in-out infinite alternate-reverse; }
+.sc-bfly { left: calc(var(--u) * 150); bottom: 14%; height: 24%; animation: th-walk 5s ease-in-out infinite alternate; }
+.sc-sleigh { left: calc(var(--u) * 40); bottom: auto; top: 22%; height: 62%; animation: th-fly 12s ease-in-out infinite alternate; }
+.sc-lights { top: 0; left: 0; width: 100%; height: 30px; animation: th-blink 1.8s ease-in-out infinite alternate; }
+.sc-flap { transform-origin: 20px 17px; animation: th-flap .35s ease-in-out infinite alternate; }
+.sc-rays { transform-origin: 50px 50px; animation: th-spin 40s linear infinite; }
+.sc-light { animation: th-blink 1.1s ease-in-out infinite alternate; }
+.sc-light:nth-of-type(odd) { animation-direction: alternate-reverse; }
+.tet-head { transform-origin: 120px 60px; animation: th-sway 1.1s ease-in-out infinite alternate; }
+.tet-tail { transform-origin: 30px 40px; animation: th-sway .6s ease-in-out infinite alternate; }
+.tet-leg { animation: th-step .55s ease-in-out infinite alternate; }
+.tet-leg-odd { animation-direction: alternate-reverse; }
+@keyframes th-sway { from { transform: rotate(-5deg); } to { transform: rotate(5deg); } }
+@keyframes th-walk { from { transform: translateX(0); } to { transform: translateX(46px); } }
+@keyframes th-fly { from { transform: translate(0, 6px); } 50% { transform: translate(45px, -4px); } to { transform: translate(90px, 5px); } }
+@keyframes th-step { from { transform: rotate(-9deg); } to { transform: rotate(9deg); } }
+@keyframes th-flap { from { transform: scaleX(1); } to { transform: scaleX(.65); } }
+@keyframes th-spin { to { transform: rotate(360deg); } }
+@keyframes th-blink { from { opacity: 1; } to { opacity: .55; } }
+/* Cửa sổ nhỏ: thu gọn dải trang trí để dành chỗ làm việc. */
+@media (max-width: 1240px), (max-height: 760px) { .th-banner { --u: .74px; } }
+@media (prefers-reduced-motion: reduce) { .th-banner * { animation: none; } }

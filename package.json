@@ -1,0 +1,74 @@
+{
+  "name": "trich-xuat-ngay-thang",
+  "productName": "TrichXuatNgayThang",
+  "version": "1.0.0",
+  "description": "Trích xuất ngày tháng",
+  "author": "Phạm Xuân Tân",
+  "private": true,
+  "main": "dist/main/main.cjs",
+  "scripts": {
+    "build:ui": "vite build",
+    "build:main": "esbuild electron/main.ts electron/preload.ts --bundle --platform=node --format=cjs --external:electron --out-extension:.js=.cjs --outdir=dist/main",
+    "build": "npm run build:ui && npm run build:main",
+    "start": "npm run build && electron .",
+    "lint": "tsc --noEmit",
+    "dist": "npm run build && electron-builder --win --x64"
+  },
+  "build": {
+    "appId": "vn.trichxuat.ngaythang",
+    "productName": "Trích xuất ngày tháng",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "dist/**/*",
+      "package.json"
+    ],
+    "compression": "normal",
+    "electronLanguages": [
+      "vi",
+      "en-US"
+    ],
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "icon": "build/icon.ico",
+      "executableName": "TrichXuatNgayThang"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "shortcutName": "Trích xuất ngày tháng",
+      "artifactName": "TrichXuatNgayThang-Setup-${version}.${ext}"
+    }
+  },
+  "devDependencies": {
+    "@google/genai": "^2.4.0",
+    "@tailwindcss/vite": "^4.1.14",
+    "@types/node": "^22.14.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^5.0.4",
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "esbuild": "^0.25.0",
+    "lucide-react": "^0.546.0",
+    "pdf-lib": "^1.17.1",
+    "react": "^19.0.1",
+    "react-dom": "^19.0.1",
+    "tailwindcss": "^4.1.14",
+    "typescript": "~5.8.2",
+    "vite": "^6.2.3",
+    "xlsx-js-style": "^1.2.0"
+  },
+  "allowScripts": {
+    "electron": true,
+    "esbuild": true,
+    "electron-winstaller": false,
+    "protobufjs": false
+  }
+}
